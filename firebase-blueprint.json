@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile with region and identification",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "region": { "type": "string", "enum": ["Tashkent", "Samarkand", "Bukhara", "Fergana", "Andijan", "Namangan", "Navoi", "Kashkadarya", "Surkhandarya", "Jizzakh", "Sirdarya", "Khorezm", "Karakalpakstan"] },
+        "address": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "region", "role"]
+    },
+    "MeterReading": {
+      "title": "Meter Reading",
+      "description": "Record of a meter reading for electricity, gas, or water",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["electricity", "gas", "water"] },
+        "value": { "type": "number" },
+        "prevValue": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "isPaid": { "type": "boolean" },
+        "amount": { "type": "number" }
+      },
+      "required": ["userId", "type", "value", "date"]
+    },
+    "Payment": {
+      "title": "Payment Record",
+      "description": "History of utility payments",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "readingId": { "type": "string" },
+        "type": { "type": "string", "enum": ["electricity", "gas", "water"] },
+        "amount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "region": { "type": "string" }
+      },
+      "required": ["userId", "amount", "timestamp", "region"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of application users"
+    },
+    "readings": {
+      "schema": "MeterReading",
+      "description": "Collection of meter readings"
+    },
+    "payments": {
+      "schema": "Payment",
+      "description": "Collection of payment history"
+    }
+  }
+}
